@@ -1,0 +1,374 @@
+/* ===================================
+   Landing Page Styles
+   =================================== */
+
+/* Hero Section */
+.hero {
+    background: var(--bg-light);
+    padding: 5rem 0;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-text h1 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--text-dark);
+}
+
+.hero-text p {
+    font-size: 1.15rem;
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.village-illustration {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    background: var(--bg-cream);
+    object-fit: cover;
+}
+
+/* Features Section */
+.features {
+    padding: 5rem 0;
+    background: white;
+}
+
+.features h2 {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.feature-card {
+    background: var(--bg-light);
+    padding: 2.5rem 2rem;
+    border-radius: 12px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-lg);
+}
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    background: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.feature-card h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    color: var(--text-gray);
+    line-height: 1.7;
+}
+
+/* Dashboard Preview Section */
+.dashboard-preview {
+    padding: 5rem 0;
+    background: var(--bg-light);
+}
+
+.dashboard-preview h2 {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 4rem;
+}
+
+.preview-item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    margin-bottom: 5rem;
+}
+
+.preview-item.reverse {
+    direction: rtl;
+}
+
+.preview-item.reverse > * {
+    direction: ltr;
+}
+
+.preview-text h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.preview-text p {
+    color: var(--text-gray);
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+/* Preview Images */
+.preview-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    background: #f0f0f0;
+    object-fit: cover;
+}
+
+/* CTA Section */
+.cta {
+    padding: 5rem 0;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    text-align: center;
+    color: white;
+}
+
+.cta h2 {
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.cta p {
+    font-size: 1.15rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.cta .btn-primary {
+    background: white;
+    color: var(--primary-color);
+}
+
+.cta .btn-primary:hover {
+    background: var(--bg-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .preview-item,
+    .preview-item.reverse {
+        grid-template-columns: 1fr;
+        direction: ltr;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-text h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-text p {
+        font-size: 1rem;
+    }
+
+    .features h2,
+    .dashboard-preview h2,
+    .cta h2 {
+        font-size: 1.75rem;
+    }
+}
+
+/* ===================================
+   Panduan / Guide Section
+   =================================== */
+.panduan {
+    padding: 5rem 0;
+    background: linear-gradient(180deg, #f6fbff 0%, #ffffff 40%);
+}
+
+.panduan h2 {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 0.5rem;
+}
+
+.panduan .section-subtitle {
+    text-align: center;
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+}
+
+.panduan-tabs {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0 3rem 0;
+}
+
+.panduan .tab {
+    border: 2px solid var(--primary-color);
+    background: white;
+    color: var(--primary-color);
+    padding: 0.9rem 1.4rem;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+}
+
+.panduan .tab.active {
+    background: var(--primary-color);
+    color: white;
+}
+
+.guide-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-top: 1.5rem;
+}
+
+.guide-card {
+    position: relative;
+    background: white;
+    padding: 2.5rem 1.75rem 1.75rem 1.75rem;
+    border-radius: 12px;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-shadow: var(--shadow-sm);
+    min-height: 260px;
+}
+
+.guide-card h3 {
+    margin-top: 0.4rem;
+    font-size: 1.25rem;
+    color: var(--text-dark);
+}
+
+.guide-card p {
+    color: var(--text-gray);
+    margin-bottom: 0.6rem;
+}
+
+.guide-card ul {
+    color: var(--text-gray);
+    line-height: 1.7;
+    margin-left: 1rem;
+}
+
+.number-badge {
+    position: absolute;
+    top: -18px;
+    left: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    box-shadow: var(--shadow-sm);
+}
+
+.tips-box {
+    margin-top: 3rem;
+    padding: 1.8rem;
+    background: #fff6ea;
+    border: 1px solid rgba(245, 166, 35, 0.25);
+    border-radius: 10px;
+}
+
+.tips-box h3 {
+    color: #e08b00;
+    font-size: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+}
+
+.tip-item h4 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.tip-item p {
+    color: var(--text-gray);
+    font-size: 0.95rem;
+}
+
+@media (max-width: 1024px) {
+    .guide-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tips-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .panduan-tabs {
+        flex-wrap: wrap;
+    }
+
+    .guide-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

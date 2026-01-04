@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin LaporDesa</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <!-- Admin Styles -->
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="css/sidebar.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/table.css">
+    <link rel="stylesheet" href="css/report-modal.css">
+    <link rel="icon" type="image/png" href="../img/67fdchchgc.png">
+</head>
+<body class="admin-layout">
+    <!-- Sidebar Component -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i style="font-size: 1.5rem; color: #0066CC;"class="fa-solid fa-city"></i>
+                <span>LaporDesa</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="#dashboard" class="nav-item active">
+                <i class="fa-solid fa-border-all"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="task-management.html" class="nav-item">
+                <i class="fa-solid fa-list-check"></i>
+                <span>Task Management</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="admin-profile">
+                <div class="profile-avatar">AD</div>
+                <div class="profile-info">
+                    <div class="profile-name">Admin Desa</div>
+                    <div class="profile-role">Administrator</div>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar Component -->
+        <header class="top-bar">
+            <h1 class="page-title">Dashboard</h1>
+            
+            <div class="top-bar-actions">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" placeholder="Search submissions...">
+                </div>
+
+                <!-- Notification Dropdown (Dashboard) -->
+                <div class="notification-wrapper">
+                    <button class="notification-btn">
+                        <i class="fa-solid fa-bell"></i>
+                        <span class="notification-badge">0</span>
+                    </button>
+                    <div id="notificationDropdown" class="notification-dropdown">
+                        <div class="notification-header">
+                            <h4>Notifikasi</h4>
+                            <button class="btn-text" onclick="loadNotifications()">Refresh</button>
+                        </div>
+                        <div id="notificationList" class="notification-list">
+                            <div class="notification-empty">Memuat notifikasi...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards Component -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-label">Total Submissions</span>
+                <div class="stat-value">0</div>
+            </div>
+
+            <div class="stat-card stat-pending">
+                <span class="stat-label">Belum  Dikerjakan</span>
+                <div class="stat-value">0</div>
+            </div>
+
+            <div class="stat-card stat-progress">
+                <span class="stat-label">Sudah Dikerjakan</span>
+                <div class="stat-value">0</div>
+            </div>
+
+            <div class="stat-card stat-resolved">
+                <span class="stat-label">Selesai</span>          
+                <div class="stat-value">0</div>
+            </div>
+        </section>
+
+        <!-- Charts Section -->
+        <section class="charts-section">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3>Submission Categories</h3>
+                    <div class="date-filter">
+                        <input type="date" id="startDate" class="date-input">
+                        <span>to</span>
+                        <input type="date" id="endDate" class="date-input">
+                        <button class="btn-filter" onclick="updateCharts()">
+                            <i class="fa-solid fa-filter"></i>
+                            Apply
+                        </button>
+                    </div>
+                </div>
+                <canvas id="categoryChart"></canvas>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Status Distribution</h3>
+                    </div>
+                    <canvas id="statusChart"></canvas>
+                </div>
+
+                <div class="chart-card">
+                    <div class="chart-header">
+                        <h3>Monthly Trends</h3>
+                    </div>
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submissions Table Component -->
+        <section class="content-section">
+            <div class="section-header">
+                <h2>Semua Laporan</h2>
+                
+                <div class="section-filters">
+                    <select class="filter-select">
+                        <option value="">Semua Status</option>
+                    </select>
+
+                    <select class="filter-select">
+                        <option value="">Semua Kategori</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Judul</th>
+                            <th>Kategori</th>
+                            <th>Status</th>
+                            <th>Tanggal</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTable">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 2rem;">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="table-footer">
+                <div class="table-info">
+                    Showing 0 to 0 of 0 entries
+                </div>
+                <div class="pagination">
+                    <button class="pagination-btn" disabled>Previous</button>
+                    <button class="pagination-btn active">1</button>
+                    <button class="pagination-btn" disabled>Next</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- View Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>Detail Laporan</h2>
+            </div>
+            <div class="modal-body">
+                <div class="report-detail-section">
+                    <div class="report-header">
+                        <div>
+                            <span class="report-id" id="reportId">-</span>
+                            <span class="report-category" id="reportCategory">-</span>
+                        </div>
+                        <span class="report-status badge badge-pending" id="reportStatus">-</span>
+                    </div>
+                    
+                    <h3 class="report-title" id="reportTitle">Loading...</h3>
+                    
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <label><i class="fa-solid fa-user"></i> Pelapor</label>
+                            <p id="reportAuthor">-</p>
+                        </div>
+                        
+                        <div class="report-item">
+                            <label><i class="fa-solid fa-calendar"></i> Tanggal Laporan</label>
+                            <p id="reportDate">-</p>
+                        </div>
+                        
+                        <div class="report-item">
+                            <label><i class="fa-solid fa-location-dot"></i> Lokasi</label>
+                            <p id="reportLocation">-</p>
+                        </div>
+                        
+                        <div class="report-item">
+                            <label><i class="fa-solid fa-envelope"></i> Email Kontak</label>
+                            <p id="reportEmail">-</p>
+                        </div>
+                    </div>
+                    
+                    <div class="report-description">
+                        <label><i class="fa-solid fa-align-left"></i> Deskripsi</label>
+                        <p id="reportDescription">-</p>
+                    </div>
+                    
+                    <div class="report-attachments">
+                        <label><i class="fa-solid fa-paperclip"></i> Lampiran</label>
+                        <div class="attachment-list" id="reportAttachments">
+                            <p style="color: #888; font-size: 0.9rem;">Tidak ada lampiran</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" onclick="closeReportModal()">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer Component -->
+    <div id="footer-placeholder"></div>
+
+    <script src="js/admin.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/dashboard-reports.js"></script>
+</body>
+</html>
